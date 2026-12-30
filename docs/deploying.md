@@ -1,7 +1,8 @@
 # Deploying
 
-Everything runs in the browser. There is no server, no database and nothing kept
-— which is also why there is nothing to back up and nothing to breach.
+Everything runs in the browser. There is no database and nothing kept — which is
+also why there is nothing to back up and nothing to breach. The Worker has one
+route, `/api/feedback`, which posts a visitor's message to GitHub.
 
 **Live at `https://zeel.patpease0.workers.dev`.** `peasestudio.com` is registered
 but not yet serving, so the beta sits on a workers.dev subdomain. The host is
@@ -36,6 +37,20 @@ straight from the asset store and the script never runs. The security headers
 would then be missing from every page that actually loads and present only on
 the 404 — which looks fine in a spot check of a bad URL and is wrong everywhere
 that matters.
+
+## Feedback: one secret
+
+The feedback form opens GitHub issues with one Worker secret,
+`GITHUB_FEEDBACK_TOKEN`: a fine-grained GitHub token with **Issues: read and
+write** on the tool repositories and nothing else. Add it under the Worker's
+Settings, Variables and Secrets, or with
+`npx wrangler secret put GITHUB_FEEDBACK_TOKEN`. Deploys keep it.
+
+Without it, or once it expires, the form still opens: it keeps the visitor's
+words and offers a prefilled GitHub issue or an email. A refused token is one
+line in Workers Logs, `{"event":"feedback","result":"refused","status":401}`.
+The rate limit (three a minute from one address) is in `wrangler.jsonc` and
+needs no setup.
 
 ## The content security policy
 

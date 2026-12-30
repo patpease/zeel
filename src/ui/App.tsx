@@ -8,7 +8,8 @@ import type { ThemeChoice } from './theme.js';
 import { SunIcon, MoonIcon } from './Icon.js';
 import { PaletteSelect } from './PaletteSelect.js';
 import { usePalette } from './usePalette.js';
-import { BRAND } from '../config/branding.js';
+import { APP_VERSION, BRAND } from '../config/branding.js';
+import { FeedbackButton } from './FeedbackForm.js';
 import { SiteFooter } from './SiteFooter.js';
 import { ProgrammeEditor } from './ProgrammeEditor.js';
 import { ZoneBars } from '../charts/ZoneBars.js';
@@ -103,6 +104,7 @@ export function App() {
         </div>
 
         <div className="header-toggles">
+          <FeedbackButton context={`v${APP_VERSION}, ${units.toUpperCase()} units`} />
           <PaletteSelect palette={palette} theme={theme.resolved} onChange={setPaletteId} />
 
           <div className="unit-toggle" role="group" aria-label="Unit system">
