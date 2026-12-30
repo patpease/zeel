@@ -18,7 +18,7 @@ describe('the energy flow', () => {
 
   it('opens showing the total rather than nothing', () => {
     render(<App />);
-    expect(readout()).toBe('15,295 MBtu/yr in total');
+    expect(readout()).toBe('15,295 MMBtu/yr in total');
   });
 
   it('reconciles its bands against the workbook’s own plant totals', () => {
@@ -26,8 +26,8 @@ describe('the energy flow', () => {
     const rows = [...document.querySelectorAll('table.visually-hidden tr')]
       .map((tr) => [...tr.children].map((c) => c.textContent));
     const fansToLab = rows.find((r) => r[0] === 'Fans' && r[1] === 'Lab / high energy');
-    // The 2019 workbook puts 1,699.512 MBtu through the lab air handlers.
-    expect(fansToLab?.[2]).toBe('1,700 MBtu/yr');
+    // The 2019 workbook puts 1,699.512 MMBtu through the lab air handlers.
+    expect(fansToLab?.[2]).toBe('1,700 MMBtu/yr');
   });
 
   it('lights one band and dims the rest when a band is traced', async () => {
@@ -39,7 +39,7 @@ describe('the energy flow', () => {
     const lit = all.filter((l) => Number(l.getAttribute('opacity')) > 0.2);
     expect(lit).toHaveLength(1);
     expect(readout()).toMatch(/→/);
-    expect(readout()).toMatch(/MBtu\/yr/);
+    expect(readout()).toMatch(/MMBtu\/yr/);
   });
 
   it('keeps the service hues out of the palette’s reach', () => {

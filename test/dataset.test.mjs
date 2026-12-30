@@ -137,7 +137,7 @@ describe('prototype totals', () => {
     }
   });
 
-  it('reconciles the Boston baseline to the workbook total of 15,295 MBtu', () => {
+  it('reconciles the Boston baseline to the workbook total of 15,295 MMBtu', () => {
     const b = caseById['baseline'];
     const energy = Object.values(b.zones).reduce((a, z) => a + z.totalElectricity + z.totalGas, 0);
     expect(energy).toBeCloseTo(15295.128, 3);
