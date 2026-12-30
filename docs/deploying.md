@@ -3,9 +3,8 @@
 Everything runs in the browser. There is no server, no database and nothing kept
 — which is also why there is nothing to back up and nothing to breach.
 
-**Live at `https://zeel.patpease0.workers.dev`.** `peasestudio.com` is registered
-but not yet serving, so the beta sits on a workers.dev subdomain. The host is
-stamped on every exported chart, so when the domain moves, change
+**Live at `https://zeel.peasestudio.com`.** The host is stamped on every
+exported chart, so if the domain ever moves, change
 `BRAND.host` in `src/config/branding.ts` in the same commit as the route — an
 export naming a host that does not resolve is worse than one naming none.
 

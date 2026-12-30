@@ -2,9 +2,8 @@
 
 Early-planning energy estimation for laboratory programme mixes. Rebuild of a
 2019 Arup Excel tool. Everything runs in the browser; no account, no upload,
-nothing kept. Live at `zeel.patpease0.workers.dev` — peasestudio.com is
-registered but not yet serving, and `BRAND.host` is stamped on every export, so
-the two move together.
+nothing kept. Live at `zeel.peasestudio.com`. `BRAND.host` is stamped on
+every export, so the host and the route move together.
 
 **Read this file first.** `README.md` orients; `docs/extraction.md` is the
 authority on where the numbers come from and what is wrong with them.
