@@ -15,7 +15,11 @@
  * production is a policy discovered in production. Only the directives a meta
  * tag cannot express are set below.
  */
-interface Env {
+import { FEEDBACK_TOOL } from '../src/config/feedback.js';
+import { FEEDBACK_PATH, handleFeedback } from '../src/feedback/feedback.js';
+import type { FeedbackEnv } from '../src/feedback/feedback.js';
+
+interface Env extends FeedbackEnv {
   /** Static assets, bound by `assets.binding` in wrangler.jsonc. */
   ASSETS: { fetch: (request: Request) => Promise<Response> };
 }
@@ -38,6 +42,16 @@ a{color:#0F5F52}</style>
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    // The only route the Worker owns. On a host without it the form still
+    // works: it offers a prefilled GitHub issue instead.
+    if (new URL(request.url).pathname === FEEDBACK_PATH) {
+      const { status, body } = await handleFeedback(request, env, FEEDBACK_TOOL);
+      return new Response(JSON.stringify(body), {
+        status,
+        headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY_HEADERS },
+      });
+    }
+
     const response = await env.ASSETS.fetch(request);
 
     if (response.status === 404) {

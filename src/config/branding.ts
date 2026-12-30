@@ -31,12 +31,6 @@ export const BRAND = {
    * workers.dev address the beta launched on.
    */
   host: 'zeel.peasestudio.com',
-  /**
-   * The beta exists to find out whether anyone wants this, so it needs somewhere
-   * to say so. Issues rather than an address: no public contact email has been
-   * settled, and a mailto nobody reads is worse than no link.
-   */
-  feedbackUrl: 'https://github.com/patpease/zeel/issues',
 } as const;
 
 /**
