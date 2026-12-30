@@ -175,7 +175,6 @@ export async function exportChartPng(
     const light = window.getComputedStyle(stage);
     const ink = light.getPropertyValue('--ink').trim() || '#14202b';
     const muted = light.getPropertyValue('--ink-muted').trim() || '#5d6b7a';
-    const faint = light.getPropertyValue('--ink-faint').trim() || '#8794a2';
     const surface = light.getPropertyValue('--surface').trim() || '#ffffff';
     const border = light.getPropertyValue('--border').trim() || '#d9dee5';
     const accent = light.getPropertyValue('--accent').trim() || '#0F5F52';
@@ -193,7 +192,7 @@ export async function exportChartPng(
 ${frozen}
 text { font-family: 'Archivo Variable', sans-serif; }
 .x-title { font-size: 17px; font-weight: 600; fill: ${ink}; }
-.x-scope { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; fill: ${faint}; letter-spacing: 0.04em; }
+.x-scope { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; fill: ${muted}; letter-spacing: 0.04em; }
 .x-foot { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; fill: ${muted}; }
 .x-mark { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; fill: ${accent}; }
 </style>

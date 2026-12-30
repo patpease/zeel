@@ -85,7 +85,7 @@ describe('decomposition', () => {
     expect(result.fuels[0]!.energy + result.fuels[1]!.energy).toBeCloseTo(result.energy, 9);
   });
 
-  it('reconciles the Boston baseline to the workbook’s 15,295 MBtu', () => {
+  it('reconciles the Boston baseline to the workbook’s 15,295 MMBtu', () => {
     const result = estimate(prototypeProgramme, 'baseline');
     expect(result.energy).toBeCloseTo(15295.128, 3);
     expect(result.electricity).toBeCloseTo(13971.136, 2);

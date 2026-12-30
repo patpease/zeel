@@ -56,7 +56,7 @@ describe('a phone-width box', () => {
     render(<App />);
     const zones = figure(/Intensity and total energy by zone/i);
     const titles = [...zones.querySelectorAll('.chart__axis-title')].map((t) => t.textContent);
-    expect(titles).toEqual(['Intensity, kBtu/sf/yr', 'Total energy, MBtu/yr']);
+    expect(titles).toEqual(['Intensity, kBtu/sf/yr', 'Total energy, MMBtu/yr']);
     // 21 zones, a bar in each panel — the same count as the desktop drawing.
     expect(zones.querySelectorAll('svg[data-layout] path')).toHaveLength(42);
     const labels = [...zones.querySelectorAll('.chart__row-label')].map((t) => t.textContent);
@@ -130,7 +130,7 @@ describe('a phone-width box', () => {
     const flow = figure(/How the energy flows/i);
     const lines = () => [...flow.querySelectorAll('.sankey__readout tspan')].map((t) => t.textContent);
 
-    expect(lines()).toEqual(['15,295 MBtu/yr in total']);
+    expect(lines()).toEqual(['15,295 MMBtu/yr in total']);
     await user.hover(flow.querySelector('.sankey__link')!);
     expect(lines()).toHaveLength(2);
     expect(lines()[0]).toContain('→');

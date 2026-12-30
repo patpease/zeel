@@ -25,7 +25,6 @@
   --border-strong: #bcc5cf;
   --ink: #14202b;
   --ink-muted: #5d6b7a;
-  --ink-faint: #8794a2;
   --accent: #0F5F52;
   --accent-bright: #3FC98A;
   --accent-wash: rgba(15, 95, 82, 0.06);
@@ -85,13 +84,16 @@
    */
   --delta-down: #008B77;
   --delta-up: #C2610A;
+  /* Text pairing for the two: the bars' hues miss AA on the selected chip. */
+  --delta-down-ink: #007565;
+  --delta-up-ink: #A65208;
 
   /* A note is advice about the programme; a warning is the data reporting a
      defect. Sharing one colour trains the reader to dismiss both. */
   --note: #2F6FA8;
   --note-ink: #1D4D77;
   --note-bg: #EAF2F9;
-  --warn: #B4690E;
+  --warn: #A05C0B;
   --warn-ink: #7A4708;
   --warn-bg: #FDF3E3;
   --danger: #B3261E;
@@ -111,7 +113,6 @@
     --border-strong: #3b4959;
     --ink: #e6ecf3;
     --ink-muted: #93a1b1;
-    --ink-faint: #6f7d8c;
     /* The identity green is too dark to read on a dark surface; the bright
        green from the mark's bottom rule carries the accent role instead. */
     --accent: #3FC98A;
@@ -146,8 +147,12 @@
     --group-auditorium: #1E7C6C;
   --delta-down: #22A48E;
   --delta-up: #C97E30;
+  --delta-down-ink: #22A48E;
+  --delta-up-ink: #C97E30;
     --delta-down: #22A48E;
     --delta-up: #C97E30;
+    --delta-down-ink: #22A48E;
+    --delta-up-ink: #C97E30;
 
     --note: #6CB0EE;
     --note-ink: #A9D2F5;
@@ -172,7 +177,6 @@
   --border-strong: #3b4959;
   --ink: #e6ecf3;
   --ink-muted: #93a1b1;
-  --ink-faint: #6f7d8c;
   --accent: #3FC98A;
   --accent-bright: #6FE0AC;
   --accent-wash: rgba(63, 201, 138, 0.08);
@@ -558,7 +562,7 @@ h1, h2, h3, p, figure {
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
   font-weight: 600;
 }
 
@@ -604,7 +608,7 @@ h1, h2, h3, p, figure {
   font-size: 0.64rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
   margin-bottom: 10px;
 }
 
@@ -683,7 +687,7 @@ h1, h2, h3, p, figure {
   border: 1px dashed var(--border-strong);
   border-radius: 8px;
   padding: 20px;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
   font-size: 0.84rem;
   background: var(--surface-sunk);
 }
@@ -757,7 +761,7 @@ h1, h2, h3, p, figure {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
   text-align: left;
   padding: 0 6px 6px;
   border-bottom: 1px solid var(--border);
@@ -817,7 +821,7 @@ h1, h2, h3, p, figure {
 .zone-row__eui {
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
   padding: 3px 6px;
   white-space: nowrap;
 }
@@ -944,17 +948,17 @@ h1, h2, h3, p, figure {
   font-variant-numeric: tabular-nums;
   font-size: 0.7rem;
   font-weight: 600;
-  color: var(--delta-down);
+  color: var(--delta-down-ink);
 }
 
 .case-chip__delta.is-up {
-  color: var(--delta-up);
+  color: var(--delta-up-ink);
 }
 
 .study__note {
   margin-top: 9px;
   font-size: 0.76rem;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
   max-width: 62ch;
 }
 
@@ -1004,7 +1008,7 @@ h1, h2, h3, p, figure {
   border: 1px solid transparent;
   border-radius: 5px;
   background: transparent;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
   cursor: pointer;
 }
 
@@ -1064,7 +1068,7 @@ h1, h2, h3, p, figure {
   font-size: 8.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  fill: var(--ink-faint);
+  fill: var(--ink-muted);
 }
 
 .chart__row-label {
@@ -1129,7 +1133,7 @@ h1, h2, h3, p, figure {
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  fill: var(--ink-faint);
+  fill: var(--ink-muted);
 }
 
 .rings__figure {
@@ -1192,7 +1196,7 @@ h1, h2, h3, p, figure {
   font-size: 0.62rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
   margin-top: 2px;
   text-align: right;
 }
@@ -1274,7 +1278,7 @@ h1, h2, h3, p, figure {
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 9px;
   letter-spacing: 0.06em;
-  fill: var(--ink-faint);
+  fill: var(--ink-muted);
 }
 
 .benchmark__here {
@@ -1368,7 +1372,7 @@ h1, h2, h3, p, figure {
   border-left: 5px solid currentColor;
   border-top: 4px solid transparent;
   border-bottom: 4px solid transparent;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
   transition: transform 120ms ease;
 }
 
@@ -1404,7 +1408,7 @@ h1, h2, h3, p, figure {
   font-size: 0.6rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
 }
 
 .validation td.numeric-col,
@@ -1472,7 +1476,7 @@ h1, h2, h3, p, figure {
   font-size: 0.58rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
 }
 
 .zone-card__facts dd {

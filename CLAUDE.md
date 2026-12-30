@@ -50,7 +50,7 @@ source/            The 2019 workbooks. Gitignored — client job number, named e
 
 ## The engine works in one unit set
 
-Square feet, MBtu, kBtu/sf/yr, metric tons, dollars. `src/units/units.ts`
+Square feet, MMBtu, kBtu/sf/yr, metric tons, dollars. `src/units/units.ts`
 converts on the way in from a user and on the way out to a screen; nothing in
 between knows which system is displayed. Do not add an SI branch inside the
 engine — that is the version of this that rots.

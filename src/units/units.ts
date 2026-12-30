@@ -1,7 +1,7 @@
 /**
  * IP and SI, converted at the boundary.
  *
- * The engine works in one unit set and one only — square feet, MBtu, kBtu/sf/yr,
+ * The engine works in one unit set and one only — square feet, MMBtu, kBtu/sf/yr,
  * metric tons, US dollars. Conversion happens on the way in from a user and on
  * the way out to a screen. Nothing in between knows which system is displayed,
  * which is the only version of this that stays correct under refactoring.
@@ -23,7 +23,7 @@ export const EUI_IP_TO_SI = KBTU_TO_KWH / SQFT_TO_SQM; // 3.15459...
 export const CARBON_INTENSITY_IP_TO_SI = 1000 / SQFT_TO_SQM;
 /** $/sf/yr -> $/m²/yr */
 export const COST_INTENSITY_IP_TO_SI = 1 / SQFT_TO_SQM;
-/** MBtu/yr -> MWh/yr */
+/** MMBtu/yr -> MWh/yr */
 export const MBTU_TO_MWH = KBTU_TO_KWH;
 
 export const area = {
@@ -34,7 +34,7 @@ export const area = {
 
 export const energy = {
   toDisplay: (mbtu: number, system: UnitSystem) => (system === 'si' ? mbtu * MBTU_TO_MWH : mbtu),
-  label: (system: UnitSystem) => (system === 'si' ? 'MWh/yr' : 'MBtu/yr'),
+  label: (system: UnitSystem) => (system === 'si' ? 'MWh/yr' : 'MMBtu/yr'),
 };
 
 export const eui = {

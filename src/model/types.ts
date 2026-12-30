@@ -22,7 +22,7 @@ export interface FanGroup {
 export interface EndUse {
   readonly id: string;
   readonly label: string;
-  /** Key on a ZoneRecord holding this end use's energy, in MBtu/yr. */
+  /** Key on a ZoneRecord holding this end use's energy, in MMBtu/yr. */
   readonly column: keyof ZoneRecord;
   readonly fuel: Fuel;
   readonly service: Service;
@@ -47,7 +47,7 @@ export interface Location {
   readonly rates: Rates;
 }
 
-/** One zone within one simulated case. Energies are MBtu/yr, area is sf. */
+/** One zone within one simulated case. Energies are MMBtu/yr, area is sf. */
 export interface ZoneRecord {
   readonly fanGroup: string;
   readonly area: number;
