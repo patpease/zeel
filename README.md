@@ -12,7 +12,27 @@ energy targets, compliance paths, or quantified measure savings.
 
 Everything runs in the browser: no account, no upload, nothing kept.
 
-**Beta, live at <https://zeel.patpease0.workers.dev>.**
+**Open the tool: [zeel.peasestudio.com](https://zeel.peasestudio.com/)** (beta)
+
+Part of [Pease Studio](https://peasestudio.com/): free, lightweight tools for
+building performance.
+
+![ZEEL on a 115,000 sf laboratory programme. Zone areas are entered on the left, grouped by air system. On the right, the estimated EUI of 133 kBtu/sf/yr sits on a scale, with total energy, carbon and cost below.](docs/screenshots/overview.png)
+
+## What it does
+
+- **A programme editor** for 21 zone types, grouped by the air system that serves
+  them, with each zone's energy intensity beside its area.
+- **Three starting programmes** from the 2019 study, at 133, 75 and 52
+  kBtu/sf/yr.
+- **Two studies**: five climate zones at baseline, and the energy measures at 5A
+  Boston.
+- **Charts** of where the floor area and the energy go, how fuel flows to end uses
+  and rooms, and which rooms are intense and which only look it. Each one exports
+  as a PNG.
+- **IP and SI**, light and dark, desk and phone.
+
+![A Sankey diagram from ZEEL: electricity and natural gas flow to plug loads, fans, chillers, heat recovery and boilers, and then to the lab, vivarium, special lab, general and auditorium air systems.](docs/screenshots/energy-flow.png)
 
 ## Where the numbers come from
 
@@ -33,27 +53,69 @@ the missing 28 cells.
 ## Layout
 
 ```
-scripts/extract/   Excel to JSON pipeline; run with npm run extract
+src/model/         dataset types, the loader, presets and air-system groups
+src/engine/        estimate, compare and spread: pure functions
+src/units/         IP and SI, converted at the boundary
+src/charts/        hand-authored SVG charts and the palettes
+src/education/     zone notes, checks on the programme, benchmarks
+src/io/            PNG export
+src/ui/            the page
+scripts/extract/   Excel to JSON pipeline
 schema/            JSON Schema for the dataset, enforced in tests
-data/              Generated dataset.json — committed, never hand-edited
-test/              Consistency, schema, and published-figure golden tests
-source/            The 2019 workbooks. Not committed; see docs/extraction.md
+data/              generated dataset.json: committed, never hand-edited
+docs/              extraction, deploying and the design system
+test/              consistency, schema and published-figure tests
+worker/            the Cloudflare Worker entry point
+source/            the 2019 workbooks: not committed, see docs/extraction.md
 ```
 
-## Working on it
+## Getting started
+
+You need Node 22.
 
 ```bash
 npm install
-npm run extract          # needs the 2019 workbooks in source/
+npm run dev              # http://localhost:5184
 npm test                 # type checks, then runs the suite
-npm run dev              # 5184
+npm run build
 npm run preview:worker   # the real Workers runtime, with headers and 404s
 ```
 
-See `docs/deploying.md` before changing anything about hosting or the content
-security policy.
+`npm run extract` regenerates the dataset and needs the 2019 workbooks in
+`source/`. You do not need it to run or change the app.
+
+[CLAUDE.md](CLAUDE.md) is the orientation to the code. Read
+[docs/deploying.md](docs/deploying.md) before changing anything about hosting or
+the content security policy.
+
+## Contributing
+
+Bug reports, corrections to the engineering, and pull requests are welcome.
+
+- **Report a problem or suggest something** by opening an
+  [issue](https://github.com/patpease/zeel/issues). For a number that looks
+  wrong, include the inputs, the unit system and the value you expected with its
+  source. A screenshot of the programme helps, as ZEEL keeps nothing.
+- **Before a large change**, open an issue first so the approach can be agreed.
+- **To send a change**, fork the repository, branch from `main`, and open a pull
+  request that says what changed and why. Run the checks first:
+
+  ```bash
+  npm test && npm run build
+  ```
+
+- **For anything visible**, look at it in the browser in both themes, in IP and
+  SI, and at phone width. A green suite does not prove the page works.
+- **Do not edit `data/dataset.json` by hand.** It is generated, and golden tests
+  hold it to the figures published in 2019.
+- **Keep the framing.** The tool conveys an idea and does not predict a saving, so
+  it never states a tolerance and never carries a measure to another climate zone.
+
+
+Contributions are accepted under the project's [MIT licence](LICENSE).
 
 ## Licence
 
-MIT. The dataset is derived from a study by Arup and Perkins & Will; see
-`docs/extraction.md`.
+[MIT](LICENSE). The dataset is derived from a study by Arup and Perkins & Will;
+see [docs/extraction.md](docs/extraction.md). Chart palettes are credited in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
